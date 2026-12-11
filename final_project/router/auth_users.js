@@ -60,8 +60,29 @@ regd_users.post("/login", (req,res) => {
 
 // Add a book review
 regd_users.put("/auth/review/:isbn", (req, res) => {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+    // Get ISBN from URL parameter
+    const isbn = req.params.isbn;
+
+    // Get review from query parameter
+    const review = req.query.review;
+
+    // Get username from session
+    const username = req.session.authorization.username;
+
+    // Check if ISBN exists
+    if (!books[isbn]) {
+        return res.status(404).json({
+            message: "Book not found"
+        });
+    }
+
+    // Add or update user's review
+    books[isbn].reviews[username] = review;
+    console.log('reviews',books[isbn].reviews);
+    return res.status(200).json({
+        message: "Review added/updated successfully",
+        reviews: books[isbn].reviews
+    });
 });
 
 module.exports.authenticated = regd_users;
