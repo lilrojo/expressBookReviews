@@ -1,8 +1,55 @@
 const express = require('express');
+const axios = require('axios');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+
+async function getAllBooks() {
+    try {
+        const response = await axios.get('http://localhost:5000/');
+        return response.data;
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+}
+
+async function getBookByISBN(isbn) {
+    try {
+        const response = await axios.get(
+            `http://localhost:5000/isbn/${isbn}`
+        );
+        return response.data;
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+}
+
+async function getBooksByAuthor(author) {
+    try {
+        const response = await axios.get(
+            `http://localhost:5000/author/${encodeURIComponent(author)}`
+        );
+        return response.data;
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+}
+
+async function getBooksByTitle(title) {
+    try {
+        const response = await axios.get(
+            `http://localhost:5000/title/${encodeURIComponent(title)}`
+        );
+        return response.data;
+    }
+    catch (error) {
+        console.log(error.message);
+    }
+}
 
 
 public_users.post("/register", (req,res) => {
